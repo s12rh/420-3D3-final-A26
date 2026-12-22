@@ -13,24 +13,6 @@
 # ============================================================
 from composant import ComposantVentes
 
-_ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
-
-
-def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
-    _ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
-
-
-def total_par_categorie() -> dict:
-    totaux = {}
-    for v in _ventes:
-        totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
-    return totaux
-
-
-def historique() -> list:
-    return list(_ventes)
-
-
 # ============================================================
 # Employe
 # ============================================================

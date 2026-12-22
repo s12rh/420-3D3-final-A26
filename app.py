@@ -13,7 +13,7 @@ from flask import Flask, render_template
 # TODO (Partie B) : remplacer enregistrer_vente, total_par_categorie et
 # historique par RegistreVentes (importé depuis magasin)
 from magasin import (Employe, Succursale, Region, Compagnie,
-                     RegistreVentes, enregistrer_vente, total_par_categorie, historique)
+                     RegistreVentes)
 
 app = Flask(__name__)
 
