@@ -11,7 +11,6 @@
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
-from abc import ABC, abstractmethod
 from composant import ComposantVentes
 
 _ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
@@ -79,7 +78,7 @@ class Succursale(ComposantVentes):
     def nom(self) -> str:
         return self._nom
 
-    def ajouter_employe(self, employe: Employe) -> None:
+    def ajouter(self, employe: Employe) -> None:
         self._employes.append(employe)
 
     def calculer_prix(self) -> float:
@@ -177,6 +176,25 @@ class Compagnie(ComposantVentes):
 # ============================================================
 # Programme principal — pour tester
 # ============================================================
+
+# singleton
+
+class RegistreVentes:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def enregistrer(employe_nom: str, montant: float, categorie: str) -> None:
+        enregistrer_vente(employe_nom, montant, categorie)
+
+    def total_par_categorie() -> dict:
+        return total_par_categorie()
+
+    def historique() -> list:
+        return historique()
 
 if __name__ == "__main__":
     # Ventes
