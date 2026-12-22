@@ -195,6 +195,20 @@ class RegistreVentes:
 
     def historique() -> list:
         return historique()
+    
+    def ventes_par_employe(employe_nom: str) -> float:
+        total = 0.0
+        for v in self._ventes:
+            if v["employe"] == employe_nom:
+                total += v["montant"]
+        return total
+
+    def transactions_par_employe(employe_nom: str) -> int:
+        count = 0
+        for v in self._ventes:
+            if v["employe"] == employe_nom:
+                count += 1
+        return count
 
 if __name__ == "__main__":
     # Ventes
