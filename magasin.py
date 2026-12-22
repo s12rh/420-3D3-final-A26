@@ -11,6 +11,8 @@
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
+from abc import ABC, abstractmethod
+from composant import ComposantVentes
 
 _ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
@@ -34,13 +36,16 @@ def historique() -> list:
 # Employe
 # ============================================================
 
-class Employe:
+class Employe(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
 
     @property
     def nom(self) -> str:
         return self._nom
+
+    def calculer_prix(self) -> float:
+        return self.ventes_totales()
 
     def ventes_totales(self) -> float:
         total = 0.0
@@ -65,7 +70,7 @@ class Employe:
 # Succursale
 # ============================================================
 
-class Succursale:
+class Succursale(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._employes = []
@@ -76,6 +81,9 @@ class Succursale:
 
     def ajouter_employe(self, employe: Employe) -> None:
         self._employes.append(employe)
+
+    def calculer_prix(self) -> float:
+        return self.ventes_totales()
 
     def ventes_totales(self) -> float:
         total = 0.0
@@ -100,7 +108,7 @@ class Succursale:
 # Region
 # ============================================================
 
-class Region:
+class Region(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._succursales = []
@@ -135,7 +143,7 @@ class Region:
 # Compagnie
 # ============================================================
 
-class Compagnie:
+class Compagnie(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._regions = []
