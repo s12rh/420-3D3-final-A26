@@ -51,7 +51,7 @@ class Employe(ComposantVentes):
 # Succursale
 # ============================================================
 
-class Succursale(ComposantVentes):
+class Succursale(Compagnie):
     def __init__(self, nom: str):
         self._nom = nom
         self._employes = []
